@@ -2,6 +2,7 @@ import HeroSequenceTyped from "@/components/sections/hero/HeroSequenceTyped";
 import GalleryNotchCases from "@/components/sections/gallery/GalleryNotchCases";
 import FeaturesExpandCards from "@/components/sections/features/FeaturesExpandCards";
 import CtaPathLines from "@/components/sections/statement/CtaPathLines";
+import TeamSweepPortraits from "@/components/sections/team/TeamSweepPortraits";
 import TestimonialNotchVideo from "@/components/sections/testimonial/TestimonialNotchVideo";
 import ContactDarkFormCardTerminal from "@/components/sections/contact/ContactDarkFormCardTerminal";
 import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
@@ -15,10 +16,11 @@ export default function HomePage() {
 
       <div id="home" data-webild-section="HeroSequenceTyped" data-webild-section-id="HeroSequenceTyped-1" data-section="home" data-scene>
         <HeroSequenceTyped
+          label="Narrative Architecture"
           title="The Invisible Market"
           lines={[
             "Film and stories.",
-            "Structural analysis.",
+            "Forensic analysis.",
             "What remains unsaid."
           ]}
           primaryButton={{
@@ -45,7 +47,7 @@ export default function HomePage() {
               tag: "Literature",
               meta: "Folio I",
               title: "Original Fiction",
-              description: "Long-form narrative development, story structure, and psychological character building for standalone prose.",
+              description: "Long-form narrative development, structural architecture, and psychological character building for standalone prose.",
               imageSrc: "https://img.b2bpic.net/free-photo/glasses-book-paper-glass-coffee_169016-29135.jpg",
               imageAlt: "Glasses a book and a paper glass of coffee",
               href: "#contact"
@@ -62,7 +64,7 @@ export default function HomePage() {
             {
               tag: "Literature",
               meta: "Folio III",
-              title: "Adaptation Design",
+              title: "Adaptation Architecture",
               description: "Translating complex literary works and non-fiction texts into precise cinematic outlines and screen treatments.",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-film-texture-details_23-2149368462.jpg",
               imageAlt: "close up of film texture",
@@ -81,9 +83,9 @@ export default function HomePage() {
               tag: "Literature",
               meta: "Folio V",
               title: "Character Psychology",
-              description: "In-depth examination of human motivation, undisclosed desires, and behavioral consistency in complex characters.",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-unknown-man-posing-studio-side-view_23-2149417581.jpg",
-              imageAlt: "Young unknown man posing in studio side view",
+              description: "Forensic examination of human motivation, undisclosed desires, and behavioral consistency in complex characters.",
+              imageSrc: "https://img.b2bpic.net/free-photo/mid-shot-woman-holding-headphones-head-bookstore_23-2148397137.jpg",
+              imageAlt: "Mid shot woman holding headphones on head in bookstore",
               href: "#contact"
             },
             {
@@ -102,7 +104,7 @@ export default function HomePage() {
       <div id="platform" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="platform" data-gallery>
         <FeaturesExpandCards
           label="Practice"
-          title="Film Strategy"
+          title="Film Architecture"
           description="Screenwriting, concept development, and narrative analysis for filmmakers and independent producers."
           items={[
             {
@@ -119,7 +121,7 @@ export default function HomePage() {
             {
               label: "02 Script",
               title: "Screenwriting",
-              description: "Full screenplay crafting, dialogue refinement, and scene-by-scene story structure.",
+              description: "Full screenplay crafting, dialogue refinement, and scene-by-scene narrative architecture.",
               imageSrc: "https://img.b2bpic.net/free-photo/row-unrolled-film-strips_23-2147852290.jpg",
               imageAlt: "Row of unrolled film strips",
               cta: {
@@ -167,6 +169,52 @@ export default function HomePage() {
         />
       </div>
 
+      <div id="team-sweep-portraits" data-webild-section="TeamSweepPortraits" data-webild-section-id="TeamSweepPortraits-1" data-section="team-sweep-portraits">
+        <TeamSweepPortraits
+          label="Practice"
+          title="Correspondence"
+          description="Private commissions, creative collaborations, and confidential narrative consultancy across cinema, literature, and legal affairs."
+          items={[
+            {
+              name: "Molly Carter",
+              role: "Practice Director",
+              imageSrc: "https://img.b2bpic.net/free-photo/redhead-young-woman-smiling-holding-wooden-frame_23-2148183398.jpg",
+              imageAlt: "redhead woman holding a frame"
+            },
+            {
+              name: "Callum Henderson",
+              role: "Screenplay Analyst",
+              imageSrc: "https://img.b2bpic.net/free-photo/curly-haired-man-with-brown-blouse-posing_23-2148892055.jpg",
+              imageAlt: "Curly haired man with brown blouse posing"
+            },
+            {
+              name: "Grace Okafor",
+              role: "Literary Consultant",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-woman-with-book-near-bookcase_23-2147797534.jpg",
+              imageAlt: "Beautiful woman with book near bookcase"
+            },
+            {
+              name: "Ethan Walsh",
+              role: "Forensic Specialist",
+              imageSrc: "https://img.b2bpic.net/free-photo/blurry-portrait-shirtless-model_23-2148240003.jpg",
+              imageAlt: "Blurry portrait of shirtless model "
+            },
+            {
+              name: "Priya Patel",
+              role: "Creative Lead",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-smiling-asian-woman-with-wireless-earphones-sitting-coworking-office-space-with-laptop_1258-198972.jpg",
+              imageAlt: "Young smiling asian woman with wireless earphones sitting in coworking office space with laptop"
+            },
+            {
+              name: "Kevin Reid",
+              role: "Archival Researcher",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-middle-aged-charismatic-man-brown-coat-dark-photo-studio_613910-14768.jpg",
+              imageAlt: "Portrait of middle aged charismatic man in brown coat at dark photo studio."
+            }
+          ]}
+        />
+      </div>
+
       <div id="testimonial-notch-video-1" data-webild-section="TestimonialNotchVideo" data-webild-section-id="TestimonialNotchVideo-1" data-section="testimonial-notch-video-1">
         <TestimonialNotchVideo
           label="References"
@@ -184,7 +232,7 @@ export default function HomePage() {
         <ContactDarkFormCardTerminal
           label="Correspondence"
           title="Initiate a confidential inquiry"
-          description="For private commissions, screenplay consultancy, and story structure."
+          description="For private commissions, screenplay consultancy, and forensic narrative analysis."
           itemsTitle="Next steps"
           items={[
             "Direct review by narrative partners",
@@ -195,7 +243,7 @@ export default function HomePage() {
           topics={[
             "Film & Screenwriting",
             "Literary Fiction",
-            "Story Structure",
+            "Forensic Narrative",
             "Private Commission"
           ]}
           submitText="Send inquiry"
@@ -209,10 +257,10 @@ export default function HomePage() {
           }}
           placeholders={{
             name: "Your full name",
-            role: "Writer, director, or producer",
+            role: "Writer, producer, or counsel",
             phone: "+44 20 7946 0912",
             email: "consult@invisiblemarket.com",
-            company: "Production house or studio",
+            company: "Production house or firm",
             topic: "Select domain"
           }}
           successText="Thank you. Your inquiry has been received with strict confidentiality."
