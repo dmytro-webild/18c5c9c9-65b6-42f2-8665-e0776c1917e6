@@ -38,8 +38,8 @@ export default function HomePage() {
         transition={{ duration: 2.8, ease: [0.19, 1, 0.22, 1] }}
       >
         <Media
-          src="photo://dim dark quiet hallway poetic room subdued shadows cinematic editorial architectural shadows"
-          alt="Cinematic background atmosphere"
+          src="https://img.b2bpic.net/free-photo/light-from-open-door_53876-15064.jpg"
+          alt="Light from an open door"
           className="size-full object-cover filter brightness-[0.4] contrast-[1.2] saturate-[0.6]"
         />
         {/* Layered dark atmospheric vignettes and gradient shadows */}
