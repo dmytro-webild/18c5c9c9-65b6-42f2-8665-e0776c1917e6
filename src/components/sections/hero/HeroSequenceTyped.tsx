@@ -85,7 +85,7 @@ const HeroSequenceTyped = ({
   imageSrc,
   imageAlt = "",
   videoSrc,
-  scrollHint = "Scroll to explore",
+  scrollHint,
   primaryButton,
   secondaryButton,
   introDelay = 0.4,
@@ -199,33 +199,35 @@ const HeroSequenceTyped = ({
                   </div>
                 ))}
               </h1>
-              <div className="mt-[clamp(1.5rem,3vw,2.5rem)] w-full overflow-hidden sm:w-auto">
-                <motion.div style={{ y: footY, opacity: footOpacity, pointerEvents: footPointer }} className="flex justify-center">
-                  {hasButtons ? (
-                    <motion.div
-                      initial={reduce ? false : { opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 1, ease: EXPO_OUT, delay: introDelay + 0.6 }}
-                      className="flex w-full flex-col items-stretch justify-center gap-[0.5rem] sm:w-auto sm:flex-row"
-                    >
-                      {primaryButton && (
-                        <a href={primaryButton.href} className="btn-primary min-h-[3.25rem] px-[clamp(1.5rem,3vw,2.5rem)] tracking-[0.12375rem]">
-                          <p className="btn-label">{primaryButton.text}</p>
-                        </a>
-                      )}
-                      {secondaryButton && (
-                        <a href={secondaryButton.href} className="btn-secondary min-h-[3.25rem] bg-background px-[clamp(1.5rem,3vw,2.5rem)] tracking-[0.12375rem]">
-                          <p className="btn-label">{secondaryButton.text}</p>
-                        </a>
-                      )}
-                    </motion.div>
-                  ) : (
-                    scrollHint && (
-                      <p className="whitespace-nowrap font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-white/80">{scrollHint}</p>
-                    )
-                  )}
-                </motion.div>
-              </div>
+              {(hasButtons || Boolean(scrollHint)) && (
+                <div className="mt-[clamp(1.5rem,3vw,2.5rem)] w-full overflow-hidden sm:w-auto">
+                  <motion.div style={{ y: footY, opacity: footOpacity, pointerEvents: footPointer }} className="flex justify-center">
+                    {hasButtons ? (
+                      <motion.div
+                        initial={reduce ? false : { opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1, ease: EXPO_OUT, delay: introDelay + 0.6 }}
+                        className="flex w-full flex-col items-stretch justify-center gap-[0.5rem] sm:w-auto sm:flex-row"
+                      >
+                        {primaryButton && (
+                          <a href={primaryButton.href} className="btn-primary min-h-[3.25rem] px-[clamp(1.5rem,3vw,2.5rem)] tracking-[0.12375rem]">
+                            <p className="btn-label">{primaryButton.text}</p>
+                          </a>
+                        )}
+                        {secondaryButton && (
+                          <a href={secondaryButton.href} className="btn-secondary min-h-[3.25rem] bg-background px-[clamp(1.5rem,3vw,2.5rem)] tracking-[0.12375rem]">
+                            <p className="btn-label">{secondaryButton.text}</p>
+                          </a>
+                        )}
+                      </motion.div>
+                    ) : (
+                      scrollHint && (
+                        <p className="whitespace-nowrap font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-white/80">{scrollHint}</p>
+                      )
+                    )}
+                  </motion.div>
+                </div>
+              )}
             </div>
 
             {statement.length > 0 && (
