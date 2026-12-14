@@ -54,7 +54,12 @@ const TerminalNotch = ({ top, right, bottom, left, depth, radius = 20, cornerRad
   const paint = () => {
     const el = ref.current;
     const { w, h, d } = size.current;
-    if (!el || !w || !h) return;
+    if (!el) return;
+    if (!top && !right && !bottom && !left) {
+      el.style.clipPath = "none";
+      return;
+    }
+    if (!w || !h) return;
     const value = (side: Side) => {
       const edge = edges[side];
       if (!edge) return 0;

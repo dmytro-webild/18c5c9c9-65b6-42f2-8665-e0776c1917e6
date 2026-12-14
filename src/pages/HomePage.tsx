@@ -1,22 +1,17 @@
 import HeroSequenceTyped from "@/components/sections/hero/HeroSequenceTyped";
-import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 
 export default function HomePage() {
   return (
     <div className="h-[100dvh] w-full overflow-hidden relative">
-      <LoaderNotchSplit
-        brand="Invisible Market"
-      />
-
       <div id="home" className="h-full w-full overflow-hidden" data-webild-section="HeroSequenceTyped" data-webild-section-id="HeroSequenceTyped-1" data-section="home" data-scene>
         <HeroSequenceTyped
-          label="Private Archive"
+          label="Private Label"
           title="Invisible Market"
           lines={[]}
           scrollHint=""
           imageSrc="https://img.b2bpic.net/free-photo/abstract-damaged-surface-texture-background_1055-6600.jpg"
           imageAlt="abstract dark textured surface"
-          introDelay={0.4}
+          introDelay={0}
           singleScreen
         />
       </div>
