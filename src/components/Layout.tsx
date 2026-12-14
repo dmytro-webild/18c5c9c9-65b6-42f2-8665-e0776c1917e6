@@ -70,7 +70,7 @@ export default function Layout() {
               links: [
                 {
                   text: "Correspondence",
-                  href: "#team-sweep-portraits"
+                  href: "#contact"
                 },
                 {
                   text: "Selected Works",
