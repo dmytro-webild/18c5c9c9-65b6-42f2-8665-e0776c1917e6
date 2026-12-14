@@ -82,8 +82,8 @@ export default function HomePage() {
               meta: "Folio V",
               title: "Character Psychology",
               description: "In-depth examination of human motivation, undisclosed desires, and behavioral consistency in complex characters.",
-              imageSrc: "https://img.b2bpic.net/free-photo/mid-shot-woman-holding-headphones-head-bookstore_23-2148397137.jpg",
-              imageAlt: "Mid shot woman holding headphones on head in bookstore",
+              imageSrc: "photo://pensive person in dark atmospheric portrait psychology character study",
+              imageAlt: "Atmospheric portrait of a person in shadow",
               href: "#contact"
             },
             {
