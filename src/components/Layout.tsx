@@ -1,40 +1,8 @@
-import { useState, useEffect } from "react";
-import { Outlet, useSearchParams } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import NavbarGlassPlate from "@/components/navbars/NavbarGlassPlate";
 import FooterNotchReveal from "@/components/sections/footer/FooterNotchReveal";
-import PasscodeGate from "@/components/PasscodeGate";
 
 export default function Layout() {
-  const [searchParams] = useSearchParams();
-  const forceLock = searchParams.has("lock");
-
-  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    if (forceLock) {
-      sessionStorage.removeItem("webild_passcode_unlocked");
-      return false;
-    }
-    return sessionStorage.getItem("webild_passcode_unlocked") === "true";
-  });
-
-  useEffect(() => {
-    if (forceLock) {
-      sessionStorage.removeItem("webild_passcode_unlocked");
-      setIsUnlocked(false);
-    }
-  }, [forceLock]);
-
-  const handleUnlock = () => {
-    setIsUnlocked(true);
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem("webild_passcode_unlocked", "true");
-    }
-  };
-
-  if (!isUnlocked) {
-    return <PasscodeGate onUnlock={handleUnlock} brandName="The Invisible Market" />;
-  }
-
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="lime" data-card="outline" data-pattern="none">
       <header data-webild-section="Header">

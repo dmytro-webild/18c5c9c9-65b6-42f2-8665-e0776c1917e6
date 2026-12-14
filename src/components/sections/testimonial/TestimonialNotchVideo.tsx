@@ -1,5 +1,13 @@
-import BlurReveal from "@/components/kit/BlurReveal";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import { useKitMotion, usePreloadImages } from "@/components/kit/kitMotion";
+import TerminalNotch from "@/components/kit/TerminalNotch";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 import Media from "@/components/kit/Media";
+
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type TestimonialNotchVideoProps = {
   label?: string;
@@ -16,68 +24,60 @@ type TestimonialNotchVideoProps = {
   className?: string;
 };
 
-export default function TestimonialNotchVideo({
-  label,
-  quote,
-  name,
-  role,
-  company,
-  avatarSrc,
-  avatarAlt,
-  imageSrc,
-  imageAlt = "",
-  videoSrc,
-  ariaLabel,
-  className,
-}: TestimonialNotchVideoProps) {
-  const cleanQuote = quote.trim().replace(/^["“”']+|["“”']+$/g, "");
-  const meta = [role, company].filter(Boolean).join(" · ");
+const TestimonialNotchVideo = ({ label, quote, name, role, company, avatarSrc, avatarAlt, imageSrc, imageAlt = "", videoSrc, ariaLabel, className }: TestimonialNotchVideoProps) => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const kit = useKitMotion();
+  usePreloadImages(sectionRef);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-12%", "12%"]);
+  const text = quote.trim().replace(/^["“”']+|["“”']+$/g, "");
+  const meta = [role, company].filter(Boolean).join(", ");
 
   return (
-    <section aria-label={ariaLabel ?? `Testimonial from ${name}`} className={`relative py-[var(--section-space)] ${className ?? ""}`}>
-      <div className="kit-card mx-auto flex w-[var(--container)] flex-col gap-[clamp(2rem,4vw,3.5rem)] p-[1.375rem] lg:p-10">
-        {label && (
-          <BlurReveal as="p" className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-            {label}
-          </BlurReveal>
-        )}
-
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="flex flex-col gap-6 lg:col-span-7">
-            <blockquote className="text-balance text-[length:var(--text-h2)] font-light leading-[1.2] [overflow-wrap:anywhere]">
-              {`“${cleanQuote}”`}
-            </blockquote>
-
-            <div className="flex items-center gap-4 border-t border-border pt-6">
-              {(avatarSrc || imageSrc) && (
-                <div className="relative isolate size-12 shrink-0 overflow-hidden bg-[radial-gradient(120%_90%_at_70%_20%,color-mix(in_srgb,var(--accent)_70%,white),color-mix(in_srgb,var(--accent)_45%,var(--deep))_45%,var(--deep))]">
-                  <Media
-                    src={avatarSrc || imageSrc}
-                    alt={avatarAlt || name}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 size-full object-cover mix-blend-multiply brightness-90 contrast-[1.4] grayscale"
-                  />
-                </div>
-              )}
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <p className="text-[length:var(--text-body-lg)] font-medium [overflow-wrap:anywhere]">{name}</p>
-                {meta && (
-                  <p className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground [overflow-wrap:anywhere]">{meta}</p>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="relative isolate aspect-[16/9] w-full overflow-hidden bg-[radial-gradient(120%_90%_at_70%_20%,color-mix(in_srgb,var(--accent)_70%,white),color-mix(in_srgb,var(--accent)_45%,var(--deep))_45%,var(--deep))] lg:col-span-5 lg:aspect-[4/3]">
-            {videoSrc ? (
-              <video src={videoSrc} poster={imageSrc} autoPlay muted loop playsInline className="absolute inset-0 size-full object-cover mix-blend-multiply brightness-90 contrast-[1.4] grayscale" />
-            ) : (
-              <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover mix-blend-multiply brightness-90 contrast-[1.4] grayscale" />
+    <section ref={sectionRef} aria-label={ariaLabel ?? `Testimonial from ${name}`} className={cn("relative isolate text-white", className)}>
+      <TerminalNotch top={{ from: 0, to: -1 }} bottom={{ from: -1, to: 0 }} className="absolute inset-x-0 -bottom-5 -top-5 -z-10 overflow-hidden bg-deep lg:-bottom-10 lg:-top-10">
+        <motion.div style={{ y }} className="absolute inset-x-0 -bottom-[14%] -top-[14%]">
+          {videoSrc ? (
+            <video src={videoSrc} poster={imageSrc} autoPlay muted loop playsInline aria-hidden="true" className="size-full object-cover" />
+          ) : (
+            <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="size-full object-cover" />
+          )}
+        </motion.div>
+        <div aria-hidden="true" className="absolute inset-0 backdrop-blur-[18px]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,black_80%,transparent)_0%,color-mix(in_srgb,black_72%,transparent)_55%,color-mix(in_srgb,black_90%,transparent)_100%)]" />
+      </TerminalNotch>
+      <figure className="mx-auto flex w-[var(--container)] flex-col items-center py-[clamp(9rem,16vw,15rem)] text-center">
+        {label && <p className="text-[length:var(--text-body-lg)] leading-[1.3] text-white/65">{label}</p>}
+        <blockquote className={cn("max-w-[18em] text-[length:var(--text-h2)]", label && "mt-[clamp(0.75rem,1.4vw,1.25rem)]")}>
+          <TerminalTitleSweep
+            tag="p"
+            text={`“${text}”`}
+            from="color-mix(in srgb, white 22%, black)"
+            final="white"
+            className="text-balance leading-[1.1] tracking-[-0.03em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+          />
+        </blockquote>
+        <motion.figcaption
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: kit.slow, ease: kit.ease, delay: 0.5 }}
+          className="mt-[clamp(2rem,4vw,3rem)] flex max-w-full flex-col items-center gap-[1rem] border-t border-white/20 pt-[clamp(1.25rem,2vw,1.75rem)] text-center sm:flex-row sm:text-left"
+        >
+          {avatarSrc && <Media src={avatarSrc} alt={avatarAlt ?? name} loading="lazy" decoding="async" className="size-[3rem] shrink-0 rounded-full object-cover" />}
+          <div className="flex min-w-0 flex-col items-center gap-[0.375rem] sm:items-start">
+            <p className="text-[length:var(--text-body)] font-medium leading-[1.2] [overflow-wrap:anywhere]">{name}</p>
+            {meta && (
+              <p className="font-mono text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)] text-white/65 [overflow-wrap:anywhere]">
+                {meta}
+              </p>
             )}
           </div>
-        </div>
-      </div>
+        </motion.figcaption>
+      </figure>
     </section>
   );
-}
+};
+
+export default TestimonialNotchVideo;
