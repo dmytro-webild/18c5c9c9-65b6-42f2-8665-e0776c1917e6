@@ -7,7 +7,7 @@ export default function Layout() {
   const isHome = location.pathname === "/";
 
   return (
-    <div className={`relative isolate flex flex-col bg-background text-foreground ${isHome ? "h-svh overflow-hidden" : "min-h-svh"}`} data-button="lime" data-card="outline" data-pattern="none">
+    <div className={`relative isolate min-h-svh flex flex-col bg-background text-foreground ${isHome ? "h-svh overflow-hidden" : ""}`} data-button="lime" data-card="outline" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarGlassPlate
           navItems={[
