@@ -15,7 +15,6 @@ export default function HomePage() {
 
       <div id="home" data-webild-section="HeroSequenceTyped" data-webild-section-id="HeroSequenceTyped-1" data-section="home" data-scene>
         <HeroSequenceTyped
-          label="Narrative Strategy"
           title="The Invisible Market"
           lines={[
             "Film and stories.",
@@ -185,7 +184,7 @@ export default function HomePage() {
         <ContactDarkFormCardTerminal
           label="Correspondence"
           title="Initiate a confidential inquiry"
-          description="For private commissions, screenplay consultancy, and narrative strategy."
+          description="For private commissions, screenplay consultancy, and story structure."
           itemsTitle="Next steps"
           items={[
             "Direct review by narrative partners",
@@ -196,7 +195,7 @@ export default function HomePage() {
           topics={[
             "Film & Screenwriting",
             "Literary Fiction",
-            "Narrative Strategy",
+            "Story Structure",
             "Private Commission"
           ]}
           submitText="Send inquiry"

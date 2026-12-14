@@ -18,7 +18,7 @@ export default function Layout() {
               href: "#gallery-notch-cases"
             },
             {
-              name: "Narrative Strategy",
+              name: "Story Structure",
               href: "#cta-path-lines-1"
             },
             {
@@ -60,7 +60,7 @@ export default function Layout() {
                   href: "#gallery-notch-cases"
                 },
                 {
-                  text: "Narrative Strategy",
+                  text: "Story Structure",
                   href: "#platform"
                 }
               ]
