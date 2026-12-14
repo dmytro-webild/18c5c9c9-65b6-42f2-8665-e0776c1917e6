@@ -148,7 +148,7 @@ const HeroSequenceTyped = ({
   return (
     <section ref={sectionRef} data-scene aria-label={ariaLabel ?? heading ?? "Hero"} className={cn("relative z-[2] bg-background text-deep-foreground", className)}>
       <TerminalNotch bottom={{}} className="-mb-[1.25rem] bg-deep lg:-mb-[2.5rem]">
-        <div className={cn("relative", statement.length ? "h-[260svh]" : "h-[160svh]")}>
+        <div className={cn("relative", statement.length ? "h-[260svh]" : "h-svh")}>
           <div className="sticky top-0 h-svh min-h-[32rem] overflow-hidden text-white">
             <motion.div style={reduce ? undefined : ({ y: mediaY } as MotionStyle)} className="absolute inset-0">
               <motion.div style={{ scale: mediaScale }} className="size-full">
