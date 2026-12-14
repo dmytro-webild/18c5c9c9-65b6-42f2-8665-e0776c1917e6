@@ -1,0 +1,10 @@
+src/components/Layout.tsx
+src/components/sections/contact/ContactDarkFormCardTerminal.tsx
+src/components/sections/features/FeaturesExpandCards.tsx
+src/components/sections/footer/FooterNotchReveal.tsx
+src/components/sections/gallery/GalleryNotchCases.tsx
+src/components/sections/hero/HeroSequenceTyped.tsx
+src/components/sections/statement/CtaPathLines.tsx
+src/components/sections/team/TeamSweepPortraits.tsx
+src/components/sections/testimonial/TestimonialNotchVideo.tsx
+src/pages/HomePage.tsx
