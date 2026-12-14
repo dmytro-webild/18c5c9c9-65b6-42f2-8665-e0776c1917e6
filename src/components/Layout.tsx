@@ -18,7 +18,7 @@ export default function Layout() {
               href: "#gallery-notch-cases"
             },
             {
-              name: "Forensic Narrative",
+              name: "Narrative Strategy",
               href: "#cta-path-lines-1"
             },
             {
@@ -46,7 +46,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterNotchReveal
           brand="The Invisible Market"
-          note="Independent writing and narrative consultancy across film, literature, and forensic narrative architecture."
+          note="Independent writing and narrative consultancy across film, literature, and story architecture."
           columns={[
             {
               title: "Practice",
@@ -60,7 +60,7 @@ export default function Layout() {
                   href: "#gallery-notch-cases"
                 },
                 {
-                  text: "Forensic Narrative",
+                  text: "Narrative Strategy",
                   href: "#platform"
                 }
               ]
