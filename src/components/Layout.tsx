@@ -7,37 +7,21 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="lime" data-card="outline" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarGlassPlate
-          brand="The Invisible Market"
+          brand="Invisible Market"
           navItems={[
             {
-              name: "Film",
-              href: "#platform"
+              name: "PROJECTS",
+              href: "/projects"
             },
             {
-              name: "Literature",
-              href: "#gallery-notch-cases"
+              name: "INQUIRY",
+              href: "/inquiry"
             },
             {
-              name: "Forensic Narrative",
-              href: "#cta-path-lines-1"
-            },
-            {
-              name: "Selected Works",
-              href: "#testimonial-notch-video-1"
-            },
-            {
-              name: "Correspondence",
-              href: "#contact"
+              name: "ABOUT",
+              href: "/about"
             }
           ]}
-          primaryButton={{
-            text: "Inquire",
-            href: "#contact"
-          }}
-          secondaryButton={{
-            text: "Selected Works",
-            href: "#testimonial-notch-video-1"
-          }}
         />
       </header>
       <main className="flex-grow" data-button="lime" data-card="outline" data-pattern="none">
@@ -45,56 +29,29 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" data-section="footer">
         <FooterNotchReveal
-          brand="The Invisible Market"
-          note="Independent writing and narrative consultancy across film, literature, and forensic narrative architecture."
+          brand="Invisible Market"
+          note="Taste over credentials. Discretion over visibility."
           columns={[
             {
-              title: "Practice",
+              title: "Archive",
               links: [
                 {
-                  text: "Film Consultancy",
-                  href: "#platform"
+                  text: "Projects",
+                  href: "/projects"
                 },
                 {
-                  text: "Literature & IP",
-                  href: "#gallery-notch-cases"
+                  text: "Inquiry",
+                  href: "/inquiry"
                 },
                 {
-                  text: "Forensic Narrative",
-                  href: "#platform"
-                }
-              ]
-            },
-            {
-              title: "Index",
-              links: [
-                {
-                  text: "Correspondence",
-                  href: "#team-sweep-portraits"
-                },
-                {
-                  text: "Selected Works",
-                  href: "#testimonial-notch-video-1"
-                },
-                {
-                  text: "Contact",
-                  href: "#contact"
+                  text: "About",
+                  href: "/about"
                 }
               ]
             }
           ]}
-          socials={[
-            {
-              text: "Email Enquiry",
-              href: "mailto:consult@invisiblemarket.com"
-            },
-            {
-              text: "Archive",
-              href: "#"
-            }
-          ]}
-          copyright="© 2026 The Invisible Market"
-          legal="Confidentiality & Terms"
+          copyright="© 2026 Invisible Market. All work undertaken in strict confidence."
+          legal="Taste over credentials. Discretion over visibility."
         />
       </footer>
     </div>
