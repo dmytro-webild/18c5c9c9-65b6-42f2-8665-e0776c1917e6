@@ -37,7 +37,7 @@ const NavLink = ({ href, className, children, onClick }: { href: string; classNa
   );
 };
 
-const NavbarGlassPlate = ({ brand, navItems, menuText = "Menu", closeText = "Close" }: NavbarGlassPlateProps) => {
+const NavbarGlassPlate = ({ navItems, menuText = "Menu", closeText = "Close" }: NavbarGlassPlateProps) => {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -52,21 +52,8 @@ const NavbarGlassPlate = ({ brand, navItems, menuText = "Menu", closeText = "Clo
         initial={reduce ? false : { opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: EXPO_OUT, delay: 0.2 }}
-        className="fixed top-[1.5625rem] left-[var(--gutter)] right-[var(--gutter)] z-50 flex items-center justify-between lg:top-[2.875rem]"
+        className="fixed top-[1.5625rem] right-[var(--gutter)] z-50 flex items-center justify-end lg:top-[2.875rem]"
       >
-        {brand && (
-          <NavLink
-            href="/"
-            className={`font-mono text-[length:var(--text-small)] font-semibold uppercase tracking-[var(--label-tracking)] transition-colors duration-300 ${
-              isHome
-                ? "text-white/85 hover:text-white"
-                : "text-foreground/80 hover:text-foreground"
-            }`}
-          >
-            {brand}
-          </NavLink>
-        )}
-
         {navItems.length > 0 && (
           <ul className="hidden min-w-0 shrink items-center gap-[clamp(1.25rem,2vw,2.25rem)] md:flex">
             {navItems.map((item, i) => (
