@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -19,6 +20,8 @@ type HeroSequenceTypedProps = {
   scrollHint?: string;
   primaryButton?: Button;
   secondaryButton?: Button;
+  showPasscodeForm?: boolean;
+  isFixed?: boolean;
   introDelay?: number;
   ariaLabel?: string;
   className?: string;
@@ -85,13 +88,28 @@ const HeroSequenceTyped = ({
   imageSrc,
   imageAlt = "",
   videoSrc,
-  scrollHint = "Scroll to explore",
   primaryButton,
   secondaryButton,
+  showPasscodeForm = false,
+  isFixed = false,
   introDelay = 0.4,
   ariaLabel,
   className,
 }: HeroSequenceTypedProps) => {
+  const navigate = useNavigate();
+  const [passcode, setPasscode] = useState("");
+  const [error, setError] = useState(false);
+
+  const handleUnlock = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (passcode.trim().length > 0) {
+      sessionStorage.setItem("projects_auth", "true");
+      navigate("/projects");
+    } else {
+      setError(true);
+    }
+  };
+
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const statementRef = useRef<HTMLDivElement>(null);
@@ -146,12 +164,12 @@ const HeroSequenceTyped = ({
   let statementIndex = 0;
 
   return (
-    <section ref={sectionRef} data-scene aria-label={ariaLabel ?? heading ?? "Hero"} className={cn("relative z-[2] bg-background text-deep-foreground", className)}>
-      <TerminalNotch bottom={{}} className="-mb-[1.25rem] bg-deep lg:-mb-[2.5rem]">
-        <div className={cn("relative", statement.length ? "h-[260svh]" : "h-[160svh]")}>
-          <div className="sticky top-0 h-svh min-h-[32rem] overflow-hidden text-white">
-            <motion.div style={reduce ? undefined : ({ y: mediaY } as MotionStyle)} className="absolute inset-0">
-              <motion.div style={{ scale: mediaScale }} className="size-full">
+    <section ref={sectionRef} data-scene aria-label={ariaLabel ?? heading ?? "Hero"} className={cn("relative z-[2] bg-background text-deep-foreground", isFixed ? "h-full w-full overflow-hidden" : "", className)}>
+      <TerminalNotch bottom={isFixed ? undefined : {}} className={cn(isFixed ? "h-full w-full bg-deep overflow-hidden" : "-mb-[1.25rem] bg-deep lg:-mb-[2.5rem]")}>
+        <div className={cn("relative", isFixed ? "h-full w-full overflow-hidden" : statement.length ? "h-[260svh]" : "h-[160svh]")}>
+          <div className={cn(isFixed ? "relative h-full w-full overflow-hidden text-white" : "sticky top-0 h-svh min-h-[32rem] overflow-hidden text-white")}>
+            <motion.div style={reduce || isFixed ? undefined : ({ y: mediaY } as MotionStyle)} className="absolute inset-0">
+              <motion.div style={isFixed ? undefined : { scale: mediaScale }} className="size-full">
                 {videoSrc ? (
                   <video src={videoSrc} poster={imageSrc} autoPlay muted loop playsInline aria-label={imageAlt || undefined} className="size-full object-cover" />
                 ) : (
@@ -159,12 +177,12 @@ const HeroSequenceTyped = ({
                 )}
               </motion.div>
               <div aria-hidden="true" className="absolute inset-0 bg-black/40" />
-              <motion.div aria-hidden="true" style={{ opacity: shade }} className="absolute inset-0 bg-black/45" />
+              {!isFixed && <motion.div aria-hidden="true" style={{ opacity: shade }} className="absolute inset-0 bg-black/45" />}
             </motion.div>
 
-            <div className="absolute inset-0 flex flex-col items-center justify-center px-[var(--gutter)] pb-[clamp(2rem,6svh,4rem)] text-center">
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-[var(--gutter)] text-center z-10">
               {label && (
-                <motion.div style={{ opacity: footOpacity }} className="mb-[clamp(0.75rem,1.4vw,1.25rem)]">
+                <motion.div className="mb-[clamp(0.75rem,1.4vw,1.25rem)]">
                   <motion.div
                     initial={reduce ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -179,7 +197,7 @@ const HeroSequenceTyped = ({
               <h1
                 ref={titleRef}
                 aria-label={heading}
-                className="relative max-w-[min(100%,13em)] text-[length:min(var(--text-display),12.5vw)] leading-[0.98] tracking-[-0.035em] text-balance"
+                className="relative max-w-[min(100%,13em)] text-[length:min(var(--text-display),12.5vw)] leading-[0.98] tracking-[-0.035em] text-balance font-heading"
               >
                 {titleWords.map((word, w) => (
                   <div key={w} aria-hidden="true" className="inline">
@@ -197,9 +215,45 @@ const HeroSequenceTyped = ({
                   </div>
                 ))}
               </h1>
-              <div className="mt-[clamp(1.5rem,3vw,2.5rem)] w-full overflow-hidden sm:w-auto">
-                <motion.div style={{ y: footY, opacity: footOpacity, pointerEvents: footPointer }} className="flex justify-center">
-                  {hasButtons ? (
+
+              {showPasscodeForm && (
+                <motion.div
+                  initial={reduce ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 1, ease: EXPO_OUT, delay: introDelay + 0.4 }}
+                  className="mt-[clamp(1.5rem,3vw,2.5rem)] w-full max-w-sm px-4"
+                >
+                  <form onSubmit={handleUnlock} className="flex flex-col sm:flex-row items-center justify-center gap-2.5 w-full">
+                    <input
+                      type="password"
+                      value={passcode}
+                      onChange={(e) => {
+                        setPasscode(e.target.value);
+                        setError(false);
+                      }}
+                      placeholder="Enter passcode"
+                      className="w-full sm:w-64 rounded-[var(--radius-button)] border border-white/30 bg-black/50 px-4 py-2.5 text-center font-mono text-[length:var(--text-body)] tracking-widest text-white placeholder:text-white/40 outline-none transition-colors focus:border-white"
+                      autoFocus
+                      required
+                    />
+                    <button
+                      type="submit"
+                      className="btn-primary min-h-[2.625rem] w-full sm:w-auto px-6 tracking-[0.125rem] shrink-0"
+                    >
+                      <span className="btn-label">Enter</span>
+                    </button>
+                  </form>
+                  {error && (
+                    <p className="mt-2 font-mono text-xs text-destructive">
+                      Invalid passcode. Please try again.
+                    </p>
+                  )}
+                </motion.div>
+              )}
+
+              {!showPasscodeForm && hasButtons && (
+                <div className="mt-[clamp(1.5rem,3vw,2.5rem)] w-full overflow-hidden sm:w-auto">
+                  <motion.div style={{ y: footY, opacity: footOpacity, pointerEvents: footPointer }} className="flex justify-center">
                     <motion.div
                       initial={reduce ? false : { opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -217,13 +271,9 @@ const HeroSequenceTyped = ({
                         </a>
                       )}
                     </motion.div>
-                  ) : (
-                    scrollHint && (
-                      <p className="whitespace-nowrap font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-white/80">{scrollHint}</p>
-                    )
-                  )}
-                </motion.div>
-              </div>
+                  </motion.div>
+                </div>
+              )}
             </div>
 
             {statement.length > 0 && (
