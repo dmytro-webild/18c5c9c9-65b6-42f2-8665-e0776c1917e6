@@ -15,7 +15,7 @@ export default function HomePage() {
 
       <div id="home" data-webild-section="HeroSequenceTyped" data-webild-section-id="HeroSequenceTyped-1" data-section="home" data-scene>
         <HeroSequenceTyped
-          label="Narrative Architecture"
+          label="Narrative Strategy"
           title="The Invisible Market"
           lines={[
             "Film and stories.",
@@ -46,7 +46,7 @@ export default function HomePage() {
               tag: "Literature",
               meta: "Folio I",
               title: "Original Fiction",
-              description: "Long-form narrative development, structural architecture, and psychological character building for standalone prose.",
+              description: "Long-form narrative development, story structure, and psychological character building for standalone prose.",
               imageSrc: "https://img.b2bpic.net/free-photo/glasses-book-paper-glass-coffee_169016-29135.jpg",
               imageAlt: "Glasses a book and a paper glass of coffee",
               href: "#contact"
@@ -63,7 +63,7 @@ export default function HomePage() {
             {
               tag: "Literature",
               meta: "Folio III",
-              title: "Adaptation Architecture",
+              title: "Adaptation Design",
               description: "Translating complex literary works and non-fiction texts into precise cinematic outlines and screen treatments.",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-film-texture-details_23-2149368462.jpg",
               imageAlt: "close up of film texture",
@@ -103,7 +103,7 @@ export default function HomePage() {
       <div id="platform" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="platform" data-gallery>
         <FeaturesExpandCards
           label="Practice"
-          title="Film Architecture"
+          title="Film Strategy"
           description="Screenwriting, concept development, and narrative analysis for filmmakers and independent producers."
           items={[
             {
@@ -120,7 +120,7 @@ export default function HomePage() {
             {
               label: "02 Script",
               title: "Screenwriting",
-              description: "Full screenplay crafting, dialogue refinement, and scene-by-scene narrative architecture.",
+              description: "Full screenplay crafting, dialogue refinement, and scene-by-scene story structure.",
               imageSrc: "https://img.b2bpic.net/free-photo/row-unrolled-film-strips_23-2147852290.jpg",
               imageAlt: "Row of unrolled film strips",
               cta: {
