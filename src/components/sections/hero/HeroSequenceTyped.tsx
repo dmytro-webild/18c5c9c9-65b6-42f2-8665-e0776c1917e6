@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import TerminalNotch from "@/components/kit/TerminalNotch";
 import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -145,110 +146,112 @@ const HeroSequenceTyped = ({
   let statementIndex = 0;
 
   return (
-    <section ref={sectionRef} data-scene aria-label={ariaLabel ?? heading ?? "Hero"} className={cn("relative z-[2] h-svh w-full overflow-hidden bg-background text-deep-foreground", className)}>
-      <div className="relative h-svh w-full overflow-hidden text-white">
-        <motion.div style={reduce ? undefined : ({ y: mediaY } as MotionStyle)} className="absolute inset-0">
-          <motion.div style={{ scale: mediaScale }} className="size-full">
-            {videoSrc ? (
-              <video src={videoSrc} poster={imageSrc} autoPlay muted loop playsInline aria-label={imageAlt || undefined} className="size-full object-cover" />
-            ) : (
-              <Media src={imageSrc} alt={imageAlt} decoding="async" fetchPriority="high" className="size-full object-cover" />
-            )}
-          </motion.div>
-          <div aria-hidden="true" className="absolute inset-0 bg-black/40" />
-          <motion.div aria-hidden="true" style={{ opacity: shade }} className="absolute inset-0 bg-black/45" />
-        </motion.div>
-
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-[var(--gutter)] text-center">
-          {label && (
-            <motion.div style={{ opacity: footOpacity }} className="mb-[clamp(0.75rem,1.4vw,1.25rem)]">
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay }}
-                className="flex items-center gap-[0.625rem]"
-              >
-                <div aria-hidden="true" className="size-[0.5rem] shrink-0 bg-accent" />
-                <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-white/80">{label}</p>
-              </motion.div>
-            </motion.div>
-          )}
-          <h1
-            ref={titleRef}
-            aria-label={heading}
-            className="relative max-w-[min(100%,13em)] text-[length:min(var(--text-display),12.5vw)] leading-[0.98] tracking-[-0.035em] text-balance"
-          >
-            {titleWords.map((word, w) => (
-              <div key={w} aria-hidden="true" className="inline">
-                {w > 0 && " "}
-                <OutWord index={w} total={titleWords.length} progress={out} origin={titleOrigins[w]} reduce={reduce}>
-                  {Array.from(word).map((char) => {
-                    const i = charIndex++;
-                    return (
-                      <div key={i} ref={(el) => void (chars.current[i] = el)} className="inline">
-                        {char}
-                      </div>
-                    );
-                  })}
-                </OutWord>
-              </div>
-            ))}
-          </h1>
-          {(hasButtons || (scrollHint && scrollHint.trim())) && (
-            <div className="mt-[clamp(1.5rem,3vw,2.5rem)] w-full overflow-hidden sm:w-auto">
-              <motion.div style={{ y: footY, opacity: footOpacity, pointerEvents: footPointer }} className="flex justify-center">
-                {hasButtons ? (
-                  <motion.div
-                    initial={reduce ? false : { opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1, ease: EXPO_OUT, delay: introDelay + 0.6 }}
-                    className="flex w-full flex-col items-stretch justify-center gap-[0.5rem] sm:w-auto sm:flex-row"
-                  >
-                    {primaryButton && (
-                      <a href={primaryButton.href} className="btn-primary min-h-[3.25rem] px-[clamp(1.5rem,3vw,2.5rem)] tracking-[0.12375rem]">
-                        <p className="btn-label">{primaryButton.text}</p>
-                      </a>
-                    )}
-                    {secondaryButton && (
-                      <a href={secondaryButton.href} className="btn-secondary min-h-[3.25rem] bg-background px-[clamp(1.5rem,3vw,2.5rem)] tracking-[0.12375rem]">
-                        <p className="btn-label">{secondaryButton.text}</p>
-                      </a>
-                    )}
-                  </motion.div>
+    <section ref={sectionRef} data-scene aria-label={ariaLabel ?? heading ?? "Hero"} className={cn("relative z-[2] bg-background text-deep-foreground", className)}>
+      <TerminalNotch bottom={{}} className="-mb-[1.25rem] bg-deep lg:-mb-[2.5rem]">
+        <div className={cn("relative", statement.length ? "h-[260svh]" : "h-[160svh]")}>
+          <div className="sticky top-0 h-svh min-h-[32rem] overflow-hidden text-white">
+            <motion.div style={reduce ? undefined : ({ y: mediaY } as MotionStyle)} className="absolute inset-0">
+              <motion.div style={{ scale: mediaScale }} className="size-full">
+                {videoSrc ? (
+                  <video src={videoSrc} poster={imageSrc} autoPlay muted loop playsInline aria-label={imageAlt || undefined} className="size-full object-cover" />
                 ) : (
-                  scrollHint && scrollHint.trim() && (
-                    <p className="whitespace-nowrap font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-white/80">{scrollHint}</p>
-                  )
+                  <Media src={imageSrc} alt={imageAlt} decoding="async" fetchPriority="high" className="size-full object-cover" />
                 )}
               </motion.div>
-            </div>
-          )}
-        </div>
+              <div aria-hidden="true" className="absolute inset-0 bg-black/40" />
+              <motion.div aria-hidden="true" style={{ opacity: shade }} className="absolute inset-0 bg-black/45" />
+            </motion.div>
 
-        {statement.length > 0 && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-[var(--gutter)]">
-            <div
-              ref={statementRef}
-              className="relative max-w-[min(100%,16em)] text-center text-[length:min(var(--text-h1),10.5vw)] leading-[1.08] tracking-[-0.035em] text-balance"
-            >
-              <p className="sr-only">{statement.join(" ")}</p>
-              {lineWords.map((words, l) => (
-                <div key={l} aria-hidden="true" className="block">
-                  {words.map((word, i) => {
-                    const index = statementIndex++;
-                    return (
-                      <div key={i} className="inline">
-                        {i > 0 && " "}
-                        <InWord word={word} index={index} total={statementTotal} progress={grow} origin={statementOrigins[index]} reduce={reduce} />
-                      </div>
-                    );
-                  })}
-                </div>
-              ))}
+            <div className="absolute inset-0 flex flex-col items-center justify-center px-[var(--gutter)] pb-[clamp(2rem,6svh,4rem)] text-center">
+              {label && (
+                <motion.div style={{ opacity: footOpacity }} className="mb-[clamp(0.75rem,1.4vw,1.25rem)]">
+                  <motion.div
+                    initial={reduce ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay }}
+                    className="flex items-center gap-[0.625rem]"
+                  >
+                    <div aria-hidden="true" className="size-[0.5rem] shrink-0 bg-accent" />
+                    <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-white/80">{label}</p>
+                  </motion.div>
+                </motion.div>
+              )}
+              <h1
+                ref={titleRef}
+                aria-label={heading}
+                className="relative max-w-[min(100%,13em)] text-[length:min(var(--text-display),12.5vw)] leading-[0.98] tracking-[-0.035em] text-balance"
+              >
+                {titleWords.map((word, w) => (
+                  <div key={w} aria-hidden="true" className="inline">
+                    {w > 0 && " "}
+                    <OutWord index={w} total={titleWords.length} progress={out} origin={titleOrigins[w]} reduce={reduce}>
+                      {Array.from(word).map((char) => {
+                        const i = charIndex++;
+                        return (
+                          <div key={i} ref={(el) => void (chars.current[i] = el)} className="inline">
+                            {char}
+                          </div>
+                        );
+                      })}
+                    </OutWord>
+                  </div>
+                ))}
+              </h1>
+              <div className="mt-[clamp(1.5rem,3vw,2.5rem)] w-full overflow-hidden sm:w-auto">
+                <motion.div style={{ y: footY, opacity: footOpacity, pointerEvents: footPointer }} className="flex justify-center">
+                  {hasButtons ? (
+                    <motion.div
+                      initial={reduce ? false : { opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 1, ease: EXPO_OUT, delay: introDelay + 0.6 }}
+                      className="flex w-full flex-col items-stretch justify-center gap-[0.5rem] sm:w-auto sm:flex-row"
+                    >
+                      {primaryButton && (
+                        <a href={primaryButton.href} className="btn-primary min-h-[3.25rem] px-[clamp(1.5rem,3vw,2.5rem)] tracking-[0.12375rem]">
+                          <p className="btn-label">{primaryButton.text}</p>
+                        </a>
+                      )}
+                      {secondaryButton && (
+                        <a href={secondaryButton.href} className="btn-secondary min-h-[3.25rem] bg-background px-[clamp(1.5rem,3vw,2.5rem)] tracking-[0.12375rem]">
+                          <p className="btn-label">{secondaryButton.text}</p>
+                        </a>
+                      )}
+                    </motion.div>
+                  ) : (
+                    scrollHint && (
+                      <p className="whitespace-nowrap font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-white/80">{scrollHint}</p>
+                    )
+                  )}
+                </motion.div>
+              </div>
             </div>
+
+            {statement.length > 0 && (
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-[var(--gutter)]">
+                <div
+                  ref={statementRef}
+                  className="relative max-w-[min(100%,16em)] text-center text-[length:min(var(--text-h1),10.5vw)] leading-[1.08] tracking-[-0.035em] text-balance"
+                >
+                  <p className="sr-only">{statement.join(" ")}</p>
+                  {lineWords.map((words, l) => (
+                    <div key={l} aria-hidden="true" className="block">
+                      {words.map((word, i) => {
+                        const index = statementIndex++;
+                        return (
+                          <div key={i} className="inline">
+                            {i > 0 && " "}
+                            <InWord word={word} index={index} total={statementTotal} progress={grow} origin={statementOrigins[index]} reduce={reduce} />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        </div>
+      </TerminalNotch>
     </section>
   );
 };
