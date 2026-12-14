@@ -10,6 +10,7 @@ export default function Layout() {
     <div className={`relative isolate min-h-svh flex flex-col bg-background text-foreground ${isHome ? "h-svh overflow-hidden" : ""}`} data-button="lime" data-card="outline" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarGlassPlate
+          brand="Invisible Market"
           navItems={[
             {
               name: "PROJECTS",

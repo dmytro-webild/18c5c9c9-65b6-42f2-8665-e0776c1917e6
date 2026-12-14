@@ -136,7 +136,7 @@ const HeroSequenceTyped = ({
           { opacity: 1, color: accent, offset: 0.4 },
           { opacity: 1, color: white },
         ],
-        { duration: 800, delay: (introDelay + 0.2 + i * stagger) * 1000, easing: "cubic-bezier(0.45, 0, 0.55, 1)", fill: "backwards" },
+        { duration: 800, delay: (introDelay + 0.2 + i * stagger) * 1000, easing: "cubic-bezier(0.45, 0, 0.55, 1)", fill: "both" },
       ),
     );
     return () => animations.forEach((animation) => animation.cancel());
