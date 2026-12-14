@@ -9,8 +9,8 @@ export default function AboutPage() {
           <div className="md:col-span-5 lg:col-span-5">
             <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-deep/5 aspect-[4/5] border border-border/40">
               <Media
-                src="photo://portrait of Taylor Miller creative writer and entrepreneur"
-                alt="Taylor Miller portrait"
+                src="https://img.b2bpic.net/free-photo/front-view-woman-with-journal-home_23-2150416415.jpg"
+                alt="Front view woman with journal at home"
                 className="size-full object-cover object-top"
               />
             </div>
