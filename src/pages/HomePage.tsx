@@ -13,6 +13,10 @@ export default function HomePage() {
           label="Private Archive"
           title="Invisible Market"
           lines={[]}
+          primaryButton={{
+            text: "Private Archive",
+            href: "/projects"
+          }}
           imageSrc="https://img.b2bpic.net/free-photo/abstract-damaged-surface-texture-background_1055-6600.jpg"
           imageAlt="abstract dark textured surface"
           introDelay={0.4}
