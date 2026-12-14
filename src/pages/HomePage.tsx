@@ -19,7 +19,7 @@ export default function HomePage() {
           title="The Invisible Market"
           lines={[
             "Film and stories.",
-            "Forensic analysis.",
+            "Structural analysis.",
             "What remains unsaid."
           ]}
           primaryButton={{
@@ -82,7 +82,7 @@ export default function HomePage() {
               tag: "Literature",
               meta: "Folio V",
               title: "Character Psychology",
-              description: "Forensic examination of human motivation, undisclosed desires, and behavioral consistency in complex characters.",
+              description: "In-depth examination of human motivation, undisclosed desires, and behavioral consistency in complex characters.",
               imageSrc: "https://img.b2bpic.net/free-photo/mid-shot-woman-holding-headphones-head-bookstore_23-2148397137.jpg",
               imageAlt: "Mid shot woman holding headphones on head in bookstore",
               href: "#contact"
@@ -185,7 +185,7 @@ export default function HomePage() {
         <ContactDarkFormCardTerminal
           label="Correspondence"
           title="Initiate a confidential inquiry"
-          description="For private commissions, screenplay consultancy, and forensic narrative analysis."
+          description="For private commissions, screenplay consultancy, and narrative strategy."
           itemsTitle="Next steps"
           items={[
             "Direct review by narrative partners",
@@ -196,7 +196,7 @@ export default function HomePage() {
           topics={[
             "Film & Screenwriting",
             "Literary Fiction",
-            "Forensic Narrative",
+            "Narrative Strategy",
             "Private Commission"
           ]}
           submitText="Send inquiry"
