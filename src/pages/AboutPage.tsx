@@ -24,8 +24,8 @@ export default function AboutPage() {
           <div className="md:col-span-5 w-full">
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[var(--radius-image)] bg-muted/30">
               <Media
-                src="photo://portrait photograph of Taylor Miller moody editorial subtle shadows"
-                alt="Taylor Miller"
+                src="https://img.b2bpic.net/free-photo/ai-generated-cute-girl-pic_23-2150649852.jpg"
+                alt="Ai generated cute girl pic"
                 className="h-full w-full object-cover grayscale opacity-90 transition-opacity duration-500 hover:opacity-100"
               />
             </div>
