@@ -18,6 +18,10 @@ export default function PasscodeGate({
       setError("Please enter a passcode to continue");
       return;
     }
+    if (passcode.trim().toLowerCase() !== "simple machine") {
+      setError("Incorrect passcode");
+      return;
+    }
     onUnlock();
   };
 
@@ -27,11 +31,7 @@ export default function PasscodeGate({
       data-webild-section="PasscodeGate"
     >
       <div className="w-full max-w-md mx-auto text-center flex flex-col items-center">
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">
-          Confidential Access
-        </span>
-
-        <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-foreground mb-8">
+        <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-5xl md:text-6xl font-light tracking-[-0.035em] text-foreground mb-8">
           {brandName}
         </h1>
 
@@ -66,10 +66,6 @@ export default function PasscodeGate({
             Enter
           </button>
         </form>
-
-        <p className="mt-12 font-mono text-[11px] text-muted-foreground tracking-wider uppercase">
-          Passcode Protected Portal
-        </p>
       </div>
     </div>
   );
