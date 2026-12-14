@@ -11,25 +11,25 @@ export default function HomePage() {
   return (
     <>
       <LoaderNotchSplit
-        brand="Invisible Market"
+        brand="The Invisible Market"
       />
 
       <div id="home" data-webild-section="HeroSequenceTyped" data-webild-section-id="HeroSequenceTyped-1" data-section="home" data-scene>
         <HeroSequenceTyped
-          label="Private Archive"
-          title="Invisible Market"
+          label="Narrative Architecture"
+          title="The Invisible Market"
           lines={[
-            "Creative counsel for work not yet meant to be seen.",
-            "Private commissions and collaborations.",
-            "All work is undertaken in strict confidence."
+            "Film and stories.",
+            "Forensic analysis.",
+            "What remains unsaid."
           ]}
           primaryButton={{
-            text: "By inquiry.",
-            href: "/inquiry"
+            text: "Selected Works",
+            href: "#testimonial-notch-video-1"
           }}
           secondaryButton={{
-            text: "Projects",
-            href: "/projects"
+            text: "Contact",
+            href: "#contact"
           }}
           imageSrc="https://img.b2bpic.net/free-photo/abstract-damaged-surface-texture-background_1055-6600.jpg"
           imageAlt="abstract dark textured surface"
@@ -50,7 +50,7 @@ export default function HomePage() {
               description: "Long-form narrative development, structural architecture, and psychological character building for standalone prose.",
               imageSrc: "https://img.b2bpic.net/free-photo/glasses-book-paper-glass-coffee_169016-29135.jpg",
               imageAlt: "Glasses a book and a paper glass of coffee",
-              href: "/inquiry"
+              href: "#contact"
             },
             {
               tag: "Literature",
@@ -59,7 +59,7 @@ export default function HomePage() {
               description: "Building distinct narrative worlds and complex literary concepts designed for long-term depth and adaptation.",
               imageSrc: "https://img.b2bpic.net/free-photo/overhead-view-eyeglasses-spiral-notepad-currency-map-wristwatch-pen-wooden-plank-background_23-2147958174.jpg",
               imageAlt: "An overhead view of eyeglasses on spiral notepad; currency; map; wristwatch and pen on wooden plank background",
-              href: "/inquiry"
+              href: "#contact"
             },
             {
               tag: "Literature",
@@ -68,7 +68,7 @@ export default function HomePage() {
               description: "Translating complex literary works and non-fiction texts into precise cinematic outlines and screen treatments.",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-film-texture-details_23-2149368462.jpg",
               imageAlt: "close up of film texture",
-              href: "/inquiry"
+              href: "#contact"
             },
             {
               tag: "Literature",
@@ -77,7 +77,7 @@ export default function HomePage() {
               description: "Refining narrative cadence, interior monologue, and unconventional storytelling techniques for published fiction.",
               imageSrc: "https://img.b2bpic.net/free-photo/view-vintage-radio-station_23-2150315176.jpg",
               imageAlt: "View of vintage radio station",
-              href: "/inquiry"
+              href: "#contact"
             },
             {
               tag: "Literature",
@@ -86,7 +86,7 @@ export default function HomePage() {
               description: "Forensic examination of human motivation, undisclosed desires, and behavioral consistency in complex characters.",
               imageSrc: "https://img.b2bpic.net/free-photo/mid-shot-woman-holding-headphones-head-bookstore_23-2148397137.jpg",
               imageAlt: "Mid shot woman holding headphones on head in bookstore",
-              href: "/inquiry"
+              href: "#contact"
             },
             {
               tag: "Literature",
@@ -95,7 +95,7 @@ export default function HomePage() {
               description: "Developing non-linear chronologies, fragmented testimonies, and specialized prose frameworks for independent projects.",
               imageSrc: "https://img.b2bpic.net/free-photo/still-life-vintage-writing-love-letter_23-2150784419.jpg",
               imageAlt: "Still life of vintage writing of a love letter",
-              href: "/inquiry"
+              href: "#contact"
             }
           ]}
         />
@@ -114,8 +114,8 @@ export default function HomePage() {
               imageSrc: "https://img.b2bpic.net/free-photo/photography-negative-background_23-2148132291.jpg",
               imageAlt: "close up of film negative strip",
               cta: {
-                text: "By inquiry",
-                href: "/inquiry"
+                text: "Inquire",
+                href: "#contact"
               }
             },
             {
@@ -125,8 +125,8 @@ export default function HomePage() {
               imageSrc: "https://img.b2bpic.net/free-photo/row-unrolled-film-strips_23-2147852290.jpg",
               imageAlt: "Row of unrolled film strips",
               cta: {
-                text: "By inquiry",
-                href: "/inquiry"
+                text: "Inquire",
+                href: "#contact"
               }
             },
             {
@@ -136,8 +136,8 @@ export default function HomePage() {
               imageSrc: "https://img.b2bpic.net/free-photo/abstract-photo-shoot-with-young-man_23-2148547001.jpg",
               imageAlt: "Abstract photo shoot with young man",
               cta: {
-                text: "By inquiry",
-                href: "/inquiry"
+                text: "Inquire",
+                href: "#contact"
               }
             },
             {
@@ -147,8 +147,8 @@ export default function HomePage() {
               imageSrc: "https://img.b2bpic.net/free-photo/view-retro-looking-jukebox-machine_23-2151426448.jpg",
               imageAlt: "View of retro looking jukebox machine",
               cta: {
-                text: "By inquiry",
-                href: "/inquiry"
+                text: "Inquire",
+                href: "#contact"
               }
             }
           ]}
@@ -157,14 +157,14 @@ export default function HomePage() {
 
       <div id="cta-path-lines-1" data-webild-section="CtaPathLines" data-webild-section-id="CtaPathLines-1" data-section="cta-path-lines-1">
         <CtaPathLines
-          title="Creative counsel for work not yet meant to be seen."
+          title="Initiate confidential narrative inquiry."
           primaryCta={{
-            text: "By inquiry.",
-            href: "/inquiry"
+            text: "Contact Us",
+            href: "#contact"
           }}
           secondaryCta={{
-            text: "Private Projects",
-            href: "/projects"
+            text: "Selected Works",
+            href: "#testimonial-notch-video-1"
           }}
         />
       </div>
@@ -263,7 +263,7 @@ export default function HomePage() {
             company: "Production house or firm",
             topic: "Select domain"
           }}
-          successText="Your correspondence has been received."
+          successText="Thank you. Your inquiry has been received with strict confidentiality."
           sendingText="Sending..."
           errorText="Not sent, please try again."
         />
