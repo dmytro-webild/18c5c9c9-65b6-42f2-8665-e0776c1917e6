@@ -1,19 +1,8 @@
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import NavbarGlassPlate from "@/components/navbars/NavbarGlassPlate";
 import FooterNotchReveal from "@/components/sections/footer/FooterNotchReveal";
 
 export default function Layout() {
-  const location = useLocation();
-  const isHomePage = location.pathname === "/";
-
-  if (isHomePage) {
-    return (
-      <main className="min-h-svh w-full bg-background text-foreground">
-        <Outlet />
-      </main>
-    );
-  }
-
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="lime" data-card="outline" data-pattern="none">
       <header data-webild-section="Header">

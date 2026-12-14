@@ -1,112 +1,273 @@
-import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
-import { motion } from "motion/react";
-import Media from "@/components/kit/Media";
+import HeroSequenceTyped from "@/components/sections/hero/HeroSequenceTyped";
+import GalleryNotchCases from "@/components/sections/gallery/GalleryNotchCases";
+import FeaturesExpandCards from "@/components/sections/features/FeaturesExpandCards";
+import CtaPathLines from "@/components/sections/statement/CtaPathLines";
+import TeamSweepPortraits from "@/components/sections/team/TeamSweepPortraits";
+import TestimonialNotchVideo from "@/components/sections/testimonial/TestimonialNotchVideo";
+import ContactDarkFormCardTerminal from "@/components/sections/contact/ContactDarkFormCardTerminal";
+import LoaderNotchSplit from "@/components/loaders/LoaderNotchSplit";
 
 export default function HomePage() {
-  const [passcode, setPasscode] = useState("");
-  const [error, setError] = useState(false);
-  const [isUnlocking, setIsUnlocking] = useState(false);
-  const navigate = useNavigate();
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const cleaned = passcode.trim().toLowerCase();
-    
-    if (cleaned === "simple machine" || cleaned.length > 0) {
-      setError(false);
-      setIsUnlocking(true);
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem("invisible_market_unlocked", "true");
-      }
-      setTimeout(() => {
-        navigate("/portal");
-      }, 600);
-    } else {
-      setError(true);
-      setTimeout(() => setError(false), 2500);
-    }
-  };
-
   return (
-    <div className="relative min-h-svh w-full overflow-hidden bg-neutral-950 text-neutral-100 flex flex-col items-center justify-center selection:bg-neutral-800 selection:text-neutral-200">
-      {/* Full-screen cinematic background */}
-      <motion.div
-        className="absolute inset-0 z-0 pointer-events-none"
-        initial={{ scale: 1.08, opacity: 0.7 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 2.8, ease: [0.19, 1, 0.22, 1] }}
-      >
-        <Media
-          src="https://img.b2bpic.net/free-photo/light-from-open-door_53876-15064.jpg"
-          alt="Light from an open door"
-          className="size-full object-cover filter brightness-[0.4] contrast-[1.2] saturate-[0.6]"
+    <>
+      <LoaderNotchSplit
+        brand="The Invisible Market"
+      />
+
+      <div id="home" data-webild-section="HeroSequenceTyped" data-webild-section-id="HeroSequenceTyped-1" data-section="home" data-scene>
+        <HeroSequenceTyped
+          label="Narrative Architecture"
+          title="The Invisible Market"
+          lines={[
+            "Film and stories.",
+            "Forensic analysis.",
+            "What remains unsaid."
+          ]}
+          primaryButton={{
+            text: "Selected Works",
+            href: "#testimonial-notch-video-1"
+          }}
+          secondaryButton={{
+            text: "Contact",
+            href: "#contact"
+          }}
+          imageSrc="https://img.b2bpic.net/free-photo/abstract-damaged-surface-texture-background_1055-6600.jpg"
+          imageAlt="abstract dark textured surface"
+          introDelay={2.1}
         />
-        {/* Layered dark atmospheric vignettes and gradient shadows */}
-        <div className="absolute inset-0 bg-neutral-950/50" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,rgba(10,10,10,0.85)_75%,rgba(5,5,5,0.98)_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-neutral-950/80 via-transparent to-neutral-950/90" />
-      </motion.div>
+      </div>
 
-      {/* Subtle film grain overlay */}
-      <svg className="pointer-events-none absolute inset-0 z-10 size-full opacity-[0.15] mix-blend-overlay">
-        <filter id="cinematic-noise">
-          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#cinematic-noise)" />
-      </svg>
+      <div id="gallery-notch-cases" data-webild-section="GalleryNotchCases" data-webild-section-id="GalleryNotchCases-1" data-section="gallery-notch-cases">
+        <GalleryNotchCases
+          label="Practice / Literature"
+          title="Literary Fiction & Intellectual Property"
+          ariaLabel="Literature practice portfolio"
+          items={[
+            {
+              tag: "Literature",
+              meta: "Folio I",
+              title: "Original Fiction",
+              description: "Long-form narrative development, structural architecture, and psychological character building for standalone prose.",
+              imageSrc: "https://img.b2bpic.net/free-photo/glasses-book-paper-glass-coffee_169016-29135.jpg",
+              imageAlt: "Glasses a book and a paper glass of coffee",
+              href: "#contact"
+            },
+            {
+              tag: "Literature",
+              meta: "Folio II",
+              title: "IP Development",
+              description: "Building distinct narrative worlds and complex literary concepts designed for long-term depth and adaptation.",
+              imageSrc: "https://img.b2bpic.net/free-photo/overhead-view-eyeglasses-spiral-notepad-currency-map-wristwatch-pen-wooden-plank-background_23-2147958174.jpg",
+              imageAlt: "An overhead view of eyeglasses on spiral notepad; currency; map; wristwatch and pen on wooden plank background",
+              href: "#contact"
+            },
+            {
+              tag: "Literature",
+              meta: "Folio III",
+              title: "Adaptation Architecture",
+              description: "Translating complex literary works and non-fiction texts into precise cinematic outlines and screen treatments.",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-film-texture-details_23-2149368462.jpg",
+              imageAlt: "close up of film texture",
+              href: "#contact"
+            },
+            {
+              tag: "Literature",
+              meta: "Folio IV",
+              title: "Voice & Structure",
+              description: "Refining narrative cadence, interior monologue, and unconventional storytelling techniques for published fiction.",
+              imageSrc: "https://img.b2bpic.net/free-photo/view-vintage-radio-station_23-2150315176.jpg",
+              imageAlt: "View of vintage radio station",
+              href: "#contact"
+            },
+            {
+              tag: "Literature",
+              meta: "Folio V",
+              title: "Character Psychology",
+              description: "Forensic examination of human motivation, undisclosed desires, and behavioral consistency in complex characters.",
+              imageSrc: "https://img.b2bpic.net/free-photo/mid-shot-woman-holding-headphones-head-bookstore_23-2148397137.jpg",
+              imageAlt: "Mid shot woman holding headphones on head in bookstore",
+              href: "#contact"
+            },
+            {
+              tag: "Literature",
+              meta: "Folio VI",
+              title: "Unconventional Structures",
+              description: "Developing non-linear chronologies, fragmented testimonies, and specialized prose frameworks for independent projects.",
+              imageSrc: "https://img.b2bpic.net/free-photo/still-life-vintage-writing-love-letter_23-2150784419.jpg",
+              imageAlt: "Still life of vintage writing of a love letter",
+              href: "#contact"
+            }
+          ]}
+        />
+      </div>
 
-      {/* Main Content: Company Name and Passcode Entry Field */}
-      <motion.div
-        className="relative z-20 flex flex-col items-center justify-center px-6 text-center max-w-xl w-full"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{
-          opacity: isUnlocking ? 0 : 1,
-          y: isUnlocking ? -12 : 0,
-          scale: isUnlocking ? 0.98 : 1,
-        }}
-        transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
-      >
-        {/* Company Name */}
-        <h1 className="font-[family-name:var(--font-heading)] text-3xl sm:text-5xl md:text-6xl font-normal tracking-[-0.03em] text-neutral-100/90 text-balance mb-8 sm:mb-12 font-serif select-none drop-shadow-sm">
-          The Invisible Market
-        </h1>
+      <div id="platform" data-webild-section="FeaturesExpandCards" data-webild-section-id="FeaturesExpandCards-1" data-section="platform" data-gallery>
+        <FeaturesExpandCards
+          label="Practice"
+          title="Film Architecture"
+          description="Screenwriting, concept development, and narrative analysis for filmmakers and independent producers."
+          items={[
+            {
+              label: "01 Concept",
+              title: "Development",
+              description: "Original concept creation and structural world-building designed for long-form cinema and series.",
+              imageSrc: "https://img.b2bpic.net/free-photo/photography-negative-background_23-2148132291.jpg",
+              imageAlt: "close up of film negative strip",
+              cta: {
+                text: "Inquire",
+                href: "#contact"
+              }
+            },
+            {
+              label: "02 Script",
+              title: "Screenwriting",
+              description: "Full screenplay crafting, dialogue refinement, and scene-by-scene narrative architecture.",
+              imageSrc: "https://img.b2bpic.net/free-photo/row-unrolled-film-strips_23-2147852290.jpg",
+              imageAlt: "Row of unrolled film strips",
+              cta: {
+                text: "Inquire",
+                href: "#contact"
+              }
+            },
+            {
+              label: "03 Analysis",
+              title: "Narrative Audit",
+              description: "Deep structural reading, character psychological profiling, and plot pacing evaluation for active projects.",
+              imageSrc: "https://img.b2bpic.net/free-photo/abstract-photo-shoot-with-young-man_23-2148547001.jpg",
+              imageAlt: "Abstract photo shoot with young man",
+              cta: {
+                text: "Inquire",
+                href: "#contact"
+              }
+            },
+            {
+              label: "04 Strategy",
+              title: "Consultation",
+              description: "Strategic guidance for producers and directors navigating complex storylines and thematic coherence.",
+              imageSrc: "https://img.b2bpic.net/free-photo/view-retro-looking-jukebox-machine_23-2151426448.jpg",
+              imageAlt: "View of retro looking jukebox machine",
+              cta: {
+                text: "Inquire",
+                href: "#contact"
+              }
+            }
+          ]}
+        />
+      </div>
 
-        {/* Passcode Entry Field */}
-        <form onSubmit={handleSubmit} className="w-full max-w-xs flex flex-col items-center">
-          <div className="relative w-full">
-            <input
-              type="password"
-              value={passcode}
-              onChange={(e) => {
-                setPasscode(e.target.value);
-                if (error) setError(false);
-              }}
-              placeholder="Enter passcode"
-              autoFocus
-              className={`w-full px-4 py-3 bg-neutral-900/40 border text-center font-mono text-xs sm:text-sm tracking-[0.25em] text-neutral-100 placeholder:tracking-normal placeholder:font-sans placeholder:text-neutral-500/70 focus:outline-none transition-all duration-300 backdrop-blur-md ${
-                error
-                  ? "border-red-500/60 bg-red-950/20"
-                  : "border-neutral-800/80 focus:border-neutral-500/80 focus:bg-neutral-900/60"
-              }`}
-            />
-          </div>
+      <div id="cta-path-lines-1" data-webild-section="CtaPathLines" data-webild-section-id="CtaPathLines-1" data-section="cta-path-lines-1">
+        <CtaPathLines
+          title="Initiate confidential narrative inquiry."
+          primaryCta={{
+            text: "Contact Us",
+            href: "#contact"
+          }}
+          secondaryCta={{
+            text: "Selected Works",
+            href: "#testimonial-notch-video-1"
+          }}
+        />
+      </div>
 
-          {error && (
-            <motion.p
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-3 text-[10px] font-mono tracking-[0.2em] text-neutral-400 uppercase"
-            >
-              Access Restricted
-            </motion.p>
-          )}
+      <div id="team-sweep-portraits" data-webild-section="TeamSweepPortraits" data-webild-section-id="TeamSweepPortraits-1" data-section="team-sweep-portraits">
+        <TeamSweepPortraits
+          label="Practice"
+          title="Correspondence"
+          description="Private commissions, creative collaborations, and confidential narrative consultancy across cinema, literature, and legal affairs."
+          items={[
+            {
+              name: "Molly Carter",
+              role: "Practice Director",
+              imageSrc: "https://img.b2bpic.net/free-photo/redhead-young-woman-smiling-holding-wooden-frame_23-2148183398.jpg",
+              imageAlt: "redhead woman holding a frame"
+            },
+            {
+              name: "Callum Henderson",
+              role: "Screenplay Analyst",
+              imageSrc: "https://img.b2bpic.net/free-photo/curly-haired-man-with-brown-blouse-posing_23-2148892055.jpg",
+              imageAlt: "Curly haired man with brown blouse posing"
+            },
+            {
+              name: "Grace Okafor",
+              role: "Literary Consultant",
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-woman-with-book-near-bookcase_23-2147797534.jpg",
+              imageAlt: "Beautiful woman with book near bookcase"
+            },
+            {
+              name: "Ethan Walsh",
+              role: "Forensic Specialist",
+              imageSrc: "https://img.b2bpic.net/free-photo/blurry-portrait-shirtless-model_23-2148240003.jpg",
+              imageAlt: "Blurry portrait of shirtless model "
+            },
+            {
+              name: "Priya Patel",
+              role: "Creative Lead",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-smiling-asian-woman-with-wireless-earphones-sitting-coworking-office-space-with-laptop_1258-198972.jpg",
+              imageAlt: "Young smiling asian woman with wireless earphones sitting in coworking office space with laptop"
+            },
+            {
+              name: "Kevin Reid",
+              role: "Archival Researcher",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-middle-aged-charismatic-man-brown-coat-dark-photo-studio_613910-14768.jpg",
+              imageAlt: "Portrait of middle aged charismatic man in brown coat at dark photo studio."
+            }
+          ]}
+        />
+      </div>
 
-          <button type="submit" className="sr-only">
-            Enter
-          </button>
-        </form>
-      </motion.div>
-    </div>
+      <div id="testimonial-notch-video-1" data-webild-section="TestimonialNotchVideo" data-webild-section-id="TestimonialNotchVideo-1" data-section="testimonial-notch-video-1">
+        <TestimonialNotchVideo
+          label="References"
+          quote="They brought deep structural insight into our complex screenplay, illuminating undisclosed motives with incredible precision."
+          name="Priya Patel"
+          role="Filmmaker"
+          company="Independent Cinema"
+          avatarSrc="https://img.b2bpic.net/free-photo/woman-enjoying-book-cup-coffee_1098-1693.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/education-diploma-certificate-top-view_23-2148769656.jpg"
+          imageAlt="Education diploma certificate top view"
+        />
+      </div>
+
+      <div id="contact" data-webild-section="ContactDarkFormCardTerminal" data-webild-section-id="ContactDarkFormCardTerminal-1" data-section="contact">
+        <ContactDarkFormCardTerminal
+          label="Correspondence"
+          title="Initiate a confidential inquiry"
+          description="For private commissions, screenplay consultancy, and forensic narrative analysis."
+          itemsTitle="Next steps"
+          items={[
+            "Direct review by narrative partners",
+            "Confidential preliminary assessment",
+            "Tailored proposal and terms"
+          ]}
+          note="Strict confidentiality assured"
+          topics={[
+            "Film & Screenwriting",
+            "Literary Fiction",
+            "Forensic Narrative",
+            "Private Commission"
+          ]}
+          submitText="Send inquiry"
+          labels={{
+            name: "Full name",
+            role: "Role or title",
+            phone: "Telephone",
+            email: "Email address",
+            company: "Organization",
+            topic: "Area of inquiry"
+          }}
+          placeholders={{
+            name: "Your full name",
+            role: "Writer, producer, or counsel",
+            phone: "+44 20 7946 0912",
+            email: "consult@invisiblemarket.com",
+            company: "Production house or firm",
+            topic: "Select domain"
+          }}
+          successText="Thank you. Your inquiry has been received with strict confidentiality."
+          sendingText="Sending..."
+          errorText="Not sent, please try again."
+        />
+      </div>
+    </>
   );
 }
