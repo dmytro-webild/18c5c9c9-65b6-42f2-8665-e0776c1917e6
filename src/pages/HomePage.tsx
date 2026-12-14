@@ -8,7 +8,7 @@ export default function HomePage() {
         brand="Invisible Market"
       />
 
-      <div id="home" data-webild-section="HeroSequenceTyped" data-webild-section-id="HeroSequenceTyped-1" data-section="home" data-scene className="h-svh max-h-svh overflow-hidden">
+      <div id="home" data-webild-section="HeroSequenceTyped" data-webild-section-id="HeroSequenceTyped-1" data-section="home" data-scene>
         <HeroSequenceTyped
           label="Private Archive"
           title="Invisible Market"
