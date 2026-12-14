@@ -46,7 +46,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterNotchReveal
           brand="The Invisible Market"
-          note="Independent writing and narrative consultancy across film, literature, and story architecture."
+          note="Independent writing and narrative consultancy across film, literature, and story structure."
           columns={[
             {
               title: "Practice",
