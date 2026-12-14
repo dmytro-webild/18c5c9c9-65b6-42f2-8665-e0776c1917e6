@@ -12,11 +12,7 @@ export default function HomePage() {
         <HeroSequenceTyped
           label="Private Archive"
           title="Invisible Market"
-          lines={[
-            "Creative counsel for work not yet meant to be seen.",
-            "Private commissions and collaborations.",
-            "All work is undertaken in strict confidence."
-          ]}
+          lines={[]}
           primaryButton={{
             text: "By inquiry.",
             href: "/inquiry"
