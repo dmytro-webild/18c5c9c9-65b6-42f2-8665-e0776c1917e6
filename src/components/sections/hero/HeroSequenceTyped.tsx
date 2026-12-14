@@ -145,13 +145,11 @@ const HeroSequenceTyped = ({
   let charIndex = 0;
   let statementIndex = 0;
 
-  const isFixed = statement.length === 0;
-
   return (
-    <section ref={sectionRef} data-scene aria-label={ariaLabel ?? heading ?? "Hero"} className={cn("relative z-[2] bg-background text-deep-foreground", isFixed && "h-svh overflow-hidden", className)}>
-      <TerminalNotch bottom={isFixed ? undefined : {}} className={cn(isFixed ? "h-full bg-deep" : "-mb-[1.25rem] bg-deep lg:-mb-[2.5rem]")}>
-        <div className={cn("relative", statement.length ? "h-[260svh]" : "h-full")}>
-          <div className="sticky top-0 h-svh min-h-[32rem] overflow-hidden text-white">
+    <section ref={sectionRef} data-scene aria-label={ariaLabel ?? heading ?? "Hero"} className={cn("relative z-[2] h-full w-full overflow-hidden bg-background text-deep-foreground", className)}>
+      <TerminalNotch bottom={{}} className="h-full w-full bg-deep">
+        <div className={cn("relative h-full w-full overflow-hidden", statement.length ? "h-[260svh]" : "")}>
+          <div className="relative h-full w-full overflow-hidden text-white">
             <motion.div style={reduce ? undefined : ({ y: mediaY } as MotionStyle)} className="absolute inset-0">
               <motion.div style={{ scale: mediaScale }} className="size-full">
                 {videoSrc ? (
